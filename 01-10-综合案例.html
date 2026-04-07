@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+       .bd {
+            width: 1000px;
+            margin: 20px auto;
+            text-align: center;
+       }
+
+       table {
+        margin-top: 20px;
+        width: 100%;
+        border: 1px solid #000;
+        border-collapse: collapse;
+       }
+
+       tr,
+       th,
+       td {
+        border: 1px solid #000;
+       }
+
+       .bd button {
+        animation: an 3s forwards 1 alternate,
+        color 3s infinite 
+        ;
+        display: block;
+        margin-top: 15px;
+        border-radius: 50%;
+        border: 0;
+        color: #333;
+        width: 65px;
+        height: 65px;
+       }
+
+       @keyframes an {
+        from {
+            transform: translateX(0) rotate(0);
+        }
+
+        to {
+            transform: translateX(925px) rotate(720deg);
+        }
+       }
+
+       @keyframes color {
+        0% {
+            background-color: skyblue;
+        }
+
+        20% {
+            background-color: #ffe699;
+        }
+
+        40% {
+            background-color: #ff9e9e;
+        }
+
+        60% {
+            background-color: #a8e6a1;
+        }
+
+        80% {
+            background-color: #d9b0ff;
+        }
+
+        100% {
+            background-color: #ff30d3;
+        }
+       }
+    </style>
+</head>
+<body>
+    <!-- <div class="bd">
+        <h1>订单确认</h1>
+        <table>
+            <tr>
+                <th>商品名称</th>
+                <th>商品价格</th>
+                <th>商品数量</th>
+                <th>总价</th>
+                <th>收货地址</th>
+            </tr>
+            <tr>
+                <td>oppok13pro</td>
+                <td>1999元</td>
+                <td>1</td>
+                <td>1999元</td>
+                <td>北京黑马</td>
+            </tr>
+        </table>
+        <button>去支付</button>
+    </div> -->
+   
+
+    <script>
+        //用户输入
+        let name = prompt('请输入商品名称：')
+        let price = +prompt('请输入商品价格：')
+        let num = +prompt('请输入商品数量：')
+        let address = prompt('请输入收货地址：')
+
+        //计算总价
+        let total = price * num
+
+        //打印数据
+        document.write(`
+            <div class="bd">
+            <h1>订单确认</h1>
+                <table>
+                    <tr>
+                        <th>商品名称</th>
+                        <th>商品价格</th>
+                        <th>商品数量</th>
+                        <th>总价</th>
+                        <th>收货地址</th>
+                    </tr>
+                    <tr>
+                        <td>${name}</td>
+                        <td>${price}元</td>
+                        <td>${num}</td>
+                        <td>${total}元</td>
+                        <td>${address}</td>
+                    </tr>
+                </table>
+                <button>去支付</button>
+            </div>
+   `)
+    </script>
+</body>
+</html>
